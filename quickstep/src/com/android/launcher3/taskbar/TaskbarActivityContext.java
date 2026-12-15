@@ -1652,7 +1652,10 @@ public class TaskbarActivityContext extends BaseTaskbarContext {
     public int getDefaultTaskbarWindowSize() {
         Resources resources = getResources();
 
-        if (isGestureNav() && !mIsNavbarHintEnabled) {
+        // Without the gesture hint a stashed handle has nothing to draw, but a pinned taskbar
+        // (pinned by the user or by desktop mode) still needs its window.
+        if (isGestureNav() && !mIsNavbarHintEnabled
+                && (isPhoneMode() || isTransientTaskbar())) {
             return 0;
         }
 
